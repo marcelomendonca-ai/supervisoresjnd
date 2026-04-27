@@ -1,0 +1,581 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sora',sans-serif;background:#f0f4f8;min-height:100vh;color:#1a2332}
+.app{display:flex;flex-direction:column;min-height:100vh}
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1rem;background:#0f2548}
+.login-card{background:#fff;border-radius:20px;padding:2.5rem 2rem;width:100%;max-width:380px}
+.login-logo{text-align:center;margin-bottom:2rem}
+.login-logo .icon{width:60px;height:60px;background:#1e4d8c;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px}
+.login-logo h1{font-size:20px;font-weight:600;color:#1a2332}
+.login-logo p{font-size:13px;color:#6b7a93;margin-top:4px}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:12px;font-weight:500;color:#6b7a93;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.form-group input{width:100%;padding:11px 14px;border:1.5px solid #dde3ed;border-radius:10px;font-family:inherit;font-size:14px;color:#1a2332;outline:none;transition:border-color .2s;background:#fff}
+.form-group input:focus{border-color:#1e4d8c}
+.btn-login{width:100%;padding:13px;background:#1e4d8c;color:#fff;border:none;border-radius:10px;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.btn-login:hover{background:#163d70}
+.login-error{color:#d63031;font-size:13px;text-align:center;margin-top:10px;display:none}
+.header{background:#1e4d8c;color:#fff;padding:0 1.25rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.header-left{display:flex;align-items:center;gap:12px}
+.header-logo{width:34px;height:34px;background:rgba(255,255,255,.15);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.header-title{font-size:15px;font-weight:600}
+.header-user{font-size:12px;opacity:.75}
+.header-right{display:flex;align-items:center;gap:8px}
+.badge-role{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.btn-logout{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit}
+.btn-logout:hover{background:rgba(255,255,255,.2)}
+.nav{background:#fff;border-bottom:1px solid #dde3ed;display:flex;overflow-x:auto;padding:0 1rem}
+.nav-btn{padding:14px 18px;border:none;background:none;font-family:inherit;font-size:13px;font-weight:500;color:#6b7a93;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .2s}
+.nav-btn.active{color:#1e4d8c;border-bottom-color:#1e4d8c}
+.main{flex:1;padding:1.25rem;max-width:900px;margin:0 auto;width:100%}
+.card{background:#fff;border:1px solid #dde3ed;border-radius:16px;padding:1.25rem;margin-bottom:1rem}
+.card-title{font-size:15px;font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1rem}
+.stat-card{background:#f5f8ff;border-radius:12px;padding:1rem;text-align:center}
+.stat-num{font-size:28px;font-weight:600;color:#1e4d8c}
+.stat-label{font-size:12px;color:#6b7a93;margin-top:4px}
+.school-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:1rem}
+.school-card{border:1.5px solid #dde3ed;border-radius:12px;padding:1rem;cursor:pointer;transition:all .2s;background:#fff}
+.school-card:hover{border-color:#1e4d8c;background:#f0f4fb}
+.school-card.selected{border-color:#1e4d8c;background:#e8f0fb}
+.school-name{font-size:14px;font-weight:500;margin-bottom:6px}
+.school-visits{font-size:12px;color:#6b7a93}
+.visit-dots{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#dde3ed}
+.dot.done{background:#1e4d8c}
+.dot.milestone{background:#e85d26}
+.milestone-badge{background:#fff3ee;color:#e85d26;border:1px solid #f0a080;border-radius:20px;font-size:10px;font-weight:600;padding:2px 8px;margin-top:6px;display:inline-block}
+.input-field{width:100%;padding:11px 14px;border:1.5px solid #dde3ed;border-radius:10px;font-family:inherit;font-size:14px;color:#1a2332;outline:none;background:#fff}
+.input-field:focus{border-color:#1e4d8c}
+.btn-primary{background:#1e4d8c;color:#fff;border:none;border-radius:10px;padding:11px 22px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.btn-primary:hover{background:#163d70}
+.btn-success{background:#1a7a4a;color:#fff;border:none;border-radius:10px;padding:11px 22px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.btn-danger{background:#d63031;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-family:inherit;font-size:12px;cursor:pointer}
+.btn-edit{background:#1e4d8c;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-family:inherit;font-size:12px;cursor:pointer}
+.btn-download{background:#1a7a4a;color:#fff;border:none;border-radius:10px;padding:11px 22px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.user-table{width:100%;border-collapse:collapse;font-size:13px}
+.user-table th{text-align:left;padding:10px 12px;background:#f5f8ff;font-weight:600;font-size:11px;color:#6b7a93;text-transform:uppercase;letter-spacing:.3px}
+.user-table td{padding:10px 12px;border-bottom:1px solid #f0f4f8;vertical-align:middle}
+.tag{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.tag-admin{background:#e8f0fb;color:#1e4d8c}
+.tag-user{background:#f0faf5;color:#1a7a4a}
+.tag-visits{background:#fff3ee;color:#e85d26}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cal-nav button{background:none;border:1.5px solid #dde3ed;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:16px}
+.cal-month{font-size:16px;font-weight:600}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-header{text-align:center;font-size:11px;font-weight:600;color:#6b7a93;padding:4px 0;text-transform:uppercase;letter-spacing:.3px}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:12px;cursor:pointer;border:1.5px solid transparent;transition:all .2s;min-height:38px}
+.cal-day:hover:not(.empty){background:#f0f4fb}
+.cal-day.today{border-color:#1e4d8c;font-weight:600;color:#1e4d8c}
+.cal-day.has-visits{background:#e8f0fb}
+.cal-day.empty{cursor:default}
+.cal-dot{width:6px;height:6px;background:#1e4d8c;border-radius:50%;margin-top:2px}
+.visit-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f4f8}
+.visit-item:last-child{border-bottom:none}
+.visit-icon{width:36px;height:36px;background:#e8f0fb;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.visit-info{flex:1}
+.visit-school{font-size:14px;font-weight:500}
+.visit-date{font-size:12px;color:#6b7a93;margin-top:2px}
+.toast{position:fixed;bottom:24px;right:24px;background:#1a2332;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+.milestone-alert{background:#fff3ee;border:1.5px solid #e85d26;border-radius:14px;padding:1.25rem;margin-bottom:1rem;display:flex;align-items:center;gap:12px}
+.milestone-icon{font-size:24px;flex-shrink:0}
+.milestone-text h3{font-size:15px;font-weight:600;color:#c04a1a}
+.milestone-text p{font-size:13px;color:#8b4020;margin-top:3px}
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal-box{background:#fff;border-radius:20px;padding:2rem;width:100%;max-width:420px}
+.modal-title{font-size:16px;font-weight:600;margin-bottom:1.5rem;color:#1a2332}
+.modal-field{margin-bottom:1rem}
+.modal-field label{display:block;font-size:12px;font-weight:500;color:#6b7a93;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.modal-actions{display:flex;gap:10px;margin-top:1.5rem}
+.btn-cancel{background:#f0f4f8;color:#1a2332;border:none;border-radius:10px;padding:11px 22px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer}
+</style>
+
+<div class="app" id="app">
+<div id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="icon">
+        <svg width="28" height="28" fill="none" viewBox="0 0 24 24"><path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h1>PresençaEscolar</h1>
+      <p>Sistema de Supervisão</p>
+    </div>
+    <div class="form-group">
+      <label>Usuário</label>
+      <input type="text" id="loginUser" placeholder="Digite seu usuário" />
+    </div>
+    <div class="form-group">
+      <label>Senha</label>
+      <input type="password" id="loginPass" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter')doLogin()" />
+    </div>
+    <button class="btn-login" onclick="doLogin()">Entrar</button>
+    <div class="login-error" id="loginError">Usuário ou senha incorretos</div>
+    <p style="font-size:11px;color:#9ba8bb;text-align:center;margin-top:1.5rem">Admin: admin / admin123 &nbsp;|&nbsp; Supervisores: super1..super25 / 123456</p>
+  </div>
+</div>
+
+<div id="mainApp" class="hidden">
+  <div class="header">
+    <div class="header-left">
+      <div class="header-logo">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <div class="header-title">PresençaEscolar</div>
+        <div class="header-user" id="headerUser"></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="badge-role" id="headerRole"></span>
+      <button class="btn-logout" onclick="doLogout()">Sair</button>
+    </div>
+  </div>
+  <div class="nav" id="navBar"></div>
+  <div class="main" id="mainContent"></div>
+</div>
+
+<div id="editModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle">Editar usuário</div>
+    <div class="modal-field">
+      <label>Nome completo</label>
+      <input type="text" class="input-field" id="modalName" placeholder="Nome do supervisor" />
+    </div>
+    <div class="modal-field">
+      <label>Login (usuário)</label>
+      <input type="text" class="input-field" id="modalLogin" placeholder="Nome de usuário" />
+    </div>
+    <div class="modal-field">
+      <label>Nova senha <span style="font-weight:400;text-transform:none;color:#aab;font-size:11px">(deixe em branco para não alterar)</span></label>
+      <input type="text" class="input-field" id="modalPass" placeholder="Nova senha" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="saveUserEdit()">Salvar</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const SCHOOLS=[
+  "E.E. João Paulo II","E.E. Maria das Graças","E.E. Tiradentes","E.E. Santos Dumont",
+  "E.E. Rui Barbosa","E.E. Castro Alves","E.E. Monteiro Lobato","E.E. Zumbi dos Palmares",
+  "E.E. Machado de Assis","E.E. Cora Coralina"
+];
+
+function defaultUsers(){
+  const u={admin:{pass:'admin123',name:'Administrador',role:'admin'}};
+  for(let i=1;i<=25;i++) u[`super${i}`]={pass:'123456',name:`Supervisor ${i}`,role:'user'};
+  return u;
+}
+
+let USERS=JSON.parse(localStorage.getItem('peUsers')||'null')||defaultUsers();
+function saveUsers(){localStorage.setItem('peUsers',JSON.stringify(USERS))}
+
+let state={
+  currentUser:null,
+  visits:JSON.parse(localStorage.getItem('peVisits')||'[]'),
+  view:'dashboard',
+  calYear:new Date().getFullYear(),
+  calMonth:new Date().getMonth(),
+  selectedSchool:null,
+  editingKey:null
+};
+function saveVisits(){localStorage.setItem('peVisits',JSON.stringify(state.visits))}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginError');
+  if(USERS[u]&&USERS[u].pass===p){
+    state.currentUser=u;
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+    document.getElementById('headerUser').textContent=USERS[u].name;
+    document.getElementById('headerRole').textContent=USERS[u].role==='admin'?'Administrador':'Supervisor';
+    buildNav();renderView('dashboard');
+  } else {
+    err.style.display='block';setTimeout(()=>err.style.display='none',3000);
+  }
+}
+
+function doLogout(){
+  state.currentUser=null;
+  document.getElementById('mainApp').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+}
+
+function buildNav(){
+  const isAdmin=USERS[state.currentUser].role==='admin';
+  const nav=document.getElementById('navBar');
+  const tabs=isAdmin?
+    [{id:'dashboard',label:'Painel'},{id:'visits',label:'Visitas'},{id:'calendar',label:'Calendário'},{id:'users',label:'Usuários'},{id:'report',label:'Relatório'}]:
+    [{id:'dashboard',label:'Início'},{id:'visits',label:'Registrar Visita'},{id:'calendar',label:'Meu Calendário'},{id:'history',label:'Histórico'}];
+  nav.innerHTML=tabs.map(t=>`<button class="nav-btn${state.view===t.id?' active':''}" onclick="renderView('${t.id}')">${t.label}</button>`).join('');
+}
+
+function renderView(v){
+  state.view=v;buildNav();
+  const c=document.getElementById('mainContent');
+  const isAdmin=USERS[state.currentUser].role==='admin';
+  if(v==='dashboard') isAdmin?renderAdminDashboard(c):renderUserDashboard(c);
+  else if(v==='visits') isAdmin?renderAdminVisits(c):renderRegisterVisit(c);
+  else if(v==='calendar') renderCalendar(c);
+  else if(v==='history') renderHistory(c);
+  else if(v==='users') renderUsers(c);
+  else if(v==='report') renderReport(c);
+}
+
+function myVisits(){return state.visits.filter(v=>v.user===state.currentUser)}
+function visitsBySchool(user,school){return state.visits.filter(v=>v.user===user&&v.school===school).length}
+
+function renderUserDashboard(c){
+  const mv=myVisits();
+  const totalV=mv.length;
+  const schoolsDone=new Set(mv.map(v=>v.school)).size;
+  const milestones=SCHOOLS.filter(s=>visitsBySchool(state.currentUser,s)>=3).length;
+  const milestoneAlert=milestones>0?`
+    <div class="milestone-alert">
+      <div class="milestone-icon">&#127942;</div>
+      <div class="milestone-text">
+        <h3>${milestones} escola${milestones>1?'s':''} com 3+ visitas!</h3>
+        <p>Ótimo trabalho! Continue supervisionando.</p>
+      </div>
+    </div>`:'';
+  c.innerHTML=`${milestoneAlert}
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">${totalV}</div><div class="stat-label">Total de visitas</div></div>
+    <div class="stat-card"><div class="stat-num">${schoolsDone}</div><div class="stat-label">Escolas visitadas</div></div>
+    <div class="stat-card"><div class="stat-num">${milestones}</div><div class="stat-label">Marcos de 3 visitas</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Status por escola</div>
+    <div class="school-grid">${SCHOOLS.map(s=>{
+      const cnt=visitsBySchool(state.currentUser,s);
+      const dots=Array.from({length:Math.max(cnt,3)},(_,i)=>`<div class="dot${i<cnt?(cnt>=3&&i===2?' milestone':' done'):''}"></div>`).join('');
+      const mb=cnt>=3?`<div class="milestone-badge">&#127942; ${cnt} visitas</div>`:'';
+      return`<div class="school-card">
+        <div class="school-name">${s}</div>
+        <div class="school-visits">${cnt} visita${cnt!==1?'s':''}</div>
+        <div class="visit-dots">${dots}</div>${mb}
+      </div>`;
+    }).join('')}</div>
+  </div>`;
+}
+
+function renderRegisterVisit(c){
+  const todayStr=new Date().toISOString().split('T')[0];
+  c.innerHTML=`
+  <div class="card">
+    <div class="card-title">Registrar visita escolar</div>
+    <div style="margin-bottom:1rem">
+      <label style="font-size:12px;font-weight:500;color:#6b7a93;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Data da visita</label>
+      <input type="date" class="input-field" id="visitDate" value="${todayStr}" style="max-width:220px" />
+    </div>
+    <div style="margin-bottom:1rem">
+      <label style="font-size:12px;font-weight:500;color:#6b7a93;display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Selecione a escola</label>
+      <div class="school-grid">${SCHOOLS.map((s,i)=>`
+        <div class="school-card" id="spick_${i}" onclick="selectSchool(${i})">
+          <div class="school-name">${s}</div>
+          <div class="school-visits">${visitsBySchool(state.currentUser,s)} visitas feitas</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <button class="btn-success" onclick="registerVisit()">Confirmar visita</button>
+  </div>`;
+}
+
+function selectSchool(i){
+  state.selectedSchool=i;
+  document.querySelectorAll('[id^="spick_"]').forEach((el,j)=>el.classList.toggle('selected',j===i));
+}
+
+function registerVisit(){
+  if(state.selectedSchool===null){showToast('Selecione uma escola');return}
+  const d=document.getElementById('visitDate').value;
+  if(!d){showToast('Selecione uma data');return}
+  const school=SCHOOLS[state.selectedSchool];
+  const dt=new Date(d+'T12:00:00');
+  state.visits.push({id:Date.now(),user:state.currentUser,school,date:d,
+    dayName:dt.toLocaleDateString('pt-BR',{weekday:'long'}),
+    userName:USERS[state.currentUser].name});
+  saveVisits();
+  const cnt=visitsBySchool(state.currentUser,school);
+  if(cnt===3) showToast('Marco atingido! 3 visitas em '+school);
+  else showToast('Visita registrada em '+school);
+  state.selectedSchool=null;
+  renderView('dashboard');
+}
+
+function renderHistory(c){
+  const mv=myVisits().slice().reverse();
+  c.innerHTML=`<div class="card">
+    <div class="card-title">Histórico de visitas</div>
+    ${mv.length===0?'<p style="color:#9ba8bb;font-size:14px">Nenhuma visita registrada</p>':
+    mv.map(v=>`<div class="visit-item">
+      <div class="visit-icon" style="font-size:16px">&#127eb;</div>
+      <div class="visit-info">
+        <div class="visit-school">${v.school}</div>
+        <div class="visit-date">${new Date(v.date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
+      </div>
+      <button class="btn-danger" onclick="deleteVisit(${v.id})">Excluir</button>
+    </div>`).join('')}
+  </div>`;
+}
+
+function deleteVisit(id){
+  state.visits=state.visits.filter(v=>v.id!==id);saveVisits();
+  renderView(state.view);showToast('Visita removida');
+}
+
+function renderCalendar(c){
+  const isAdmin=USERS[state.currentUser].role==='admin';
+  const relevant=isAdmin?state.visits:myVisits();
+  const y=state.calYear,m=state.calMonth;
+  const monthName=new Date(y,m,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  const first=new Date(y,m,1).getDay();
+  const days=new Date(y,m+1,0).getDate();
+  const visitDays={};
+  relevant.filter(v=>v.date.startsWith(`${y}-${String(m+1).padStart(2,'0')}`)).forEach(v=>{
+    const d=parseInt(v.date.split('-')[2]);
+    visitDays[d]=(visitDays[d]||0)+1;
+  });
+  const WEEK=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  let cells='';
+  for(let i=0;i<first;i++) cells+=`<div class="cal-day empty"></div>`;
+  const today=new Date();
+  for(let d=1;d<=days;d++){
+    const isToday=today.getFullYear()===y&&today.getMonth()===m&&today.getDate()===d;
+    const hv=visitDays[d]>0;
+    cells+=`<div class="cal-day${isToday?' today':''}${hv?' has-visits':''}" onclick="showDayVisits(${y},${m},${d})">
+      <span>${d}</span>${hv?`<div class="cal-dot"></div>`:''}
+    </div>`;
+  }
+  c.innerHTML=`
+  <div class="card">
+    <div class="cal-nav">
+      <button onclick="changeMonth(-1)">&#8249;</button>
+      <span class="cal-month">${monthName.charAt(0).toUpperCase()+monthName.slice(1)}</span>
+      <button onclick="changeMonth(1)">&#8250;</button>
+    </div>
+    <div class="cal-grid">
+      ${WEEK.map(w=>`<div class="cal-header">${w}</div>`).join('')}${cells}
+    </div>
+  </div>
+  <div id="dayDetail"></div>`;
+}
+
+window.changeMonth=function(d){
+  state.calMonth+=d;
+  if(state.calMonth<0){state.calMonth=11;state.calYear--}
+  if(state.calMonth>11){state.calMonth=0;state.calYear++}
+  renderView('calendar');
+};
+
+window.showDayVisits=function(y,m,d){
+  const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const isAdmin=USERS[state.currentUser].role==='admin';
+  const vs=isAdmin?state.visits.filter(v=>v.date===ds):myVisits().filter(v=>v.date===ds);
+  const dd=document.getElementById('dayDetail');
+  if(!vs.length){dd.innerHTML='';return}
+  dd.innerHTML=`<div class="card"><div class="card-title">
+    ${new Date(ds+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}
+  </div>
+  ${vs.map(v=>`<div class="visit-item">
+    <div class="visit-icon" style="font-size:16px">&#127eb;</div>
+    <div class="visit-info">
+      <div class="visit-school">${v.school}</div>
+      <div class="visit-date">${isAdmin?v.userName:''}</div>
+    </div>
+  </div>`).join('')}</div>`;
+};
+
+function renderAdminDashboard(c){
+  const total=state.visits.length;
+  const users=new Set(state.visits.map(v=>v.user)).size;
+  const schools=new Set(state.visits.map(v=>v.school)).size;
+  const today=new Date().toISOString().split('T')[0];
+  const todayCount=state.visits.filter(v=>v.date===today).length;
+  c.innerHTML=`
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-label">Total de visitas</div></div>
+    <div class="stat-card"><div class="stat-num">${users}</div><div class="stat-label">Supervisores ativos</div></div>
+    <div class="stat-card"><div class="stat-num">${schools}</div><div class="stat-label">Escolas visitadas</div></div>
+    <div class="stat-card"><div class="stat-num">${todayCount}</div><div class="stat-label">Visitas hoje</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Visitas por escola</div>
+    ${SCHOOLS.map(s=>{
+      const cnt=state.visits.filter(v=>v.school===s).length;
+      const pct=total>0?Math.round(cnt/total*100):0;
+      return`<div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+          <span>${s}</span><span style="color:#6b7a93">${cnt} visitas</span>
+        </div>
+        <div style="background:#f0f4f8;border-radius:4px;height:8px">
+          <div style="background:#1e4d8c;height:8px;border-radius:4px;width:${pct}%"></div>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function renderAdminVisits(c){
+  const last=state.visits.slice().reverse().slice(0,30);
+  c.innerHTML=`<div class="card">
+    <div class="card-title">Últimas visitas registradas</div>
+    ${last.length===0?'<p style="color:#9ba8bb;font-size:14px">Nenhuma visita ainda</p>':
+    last.map(v=>`<div class="visit-item">
+      <div class="visit-icon" style="font-size:16px">&#127eb;</div>
+      <div class="visit-info">
+        <div class="visit-school">${v.school}</div>
+        <div class="visit-date">${v.userName} &bull; ${new Date(v.date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})}</div>
+      </div>
+      <button class="btn-danger" onclick="deleteVisit(${v.id})">Excluir</button>
+    </div>`).join('')}
+  </div>`;
+}
+
+function renderUsers(c){
+  const supervisors=Object.entries(USERS).filter(([,d])=>d.role==='user');
+  c.innerHTML=`
+  <div class="card">
+    <div class="card-title">Usuários do sistema</div>
+    <div style="overflow-x:auto">
+    <table class="user-table">
+      <thead><tr><th>Login</th><th>Nome</th><th>Perfil</th><th>Visitas</th><th style="text-align:right">Ações</th></tr></thead>
+      <tbody id="usersBody"></tbody>
+    </table>
+    </div>
+  </div>`;
+  renderUsersBody();
+}
+
+function renderUsersBody(){
+  const body=document.getElementById('usersBody');
+  if(!body) return;
+  body.innerHTML=Object.entries(USERS).map(([key,d])=>{
+    const vc=state.visits.filter(v=>v.user===key).length;
+    const isAdm=d.role==='admin';
+    return`<tr>
+      <td style="font-family:monospace;font-size:12px;color:#1e4d8c">${key}</td>
+      <td style="font-weight:500">${d.name}</td>
+      <td><span class="tag tag-${d.role}">${isAdm?'Admin':'Supervisor'}</span></td>
+      <td><span class="tag tag-visits">${vc}</span></td>
+      <td style="text-align:right">
+        ${!isAdm?`<button class="btn-edit" onclick="openEditModal('${key}')">Editar</button>`:'<span style="color:#ccc;font-size:12px">—</span>'}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+window.openEditModal=function(key){
+  state.editingKey=key;
+  const u=USERS[key];
+  document.getElementById('modalTitle').textContent='Editar supervisor: '+u.name;
+  document.getElementById('modalName').value=u.name;
+  document.getElementById('modalLogin').value=key;
+  document.getElementById('modalPass').value='';
+  document.getElementById('editModal').classList.remove('hidden');
+};
+
+window.closeModal=function(){
+  document.getElementById('editModal').classList.add('hidden');
+  state.editingKey=null;
+};
+
+window.saveUserEdit=function(){
+  const oldKey=state.editingKey;
+  if(!oldKey) return;
+  const newName=document.getElementById('modalName').value.trim();
+  const newLogin=document.getElementById('modalLogin').value.trim();
+  const newPass=document.getElementById('modalPass').value.trim();
+
+  if(!newName){showToast('Nome não pode ser vazio');return}
+  if(!newLogin){showToast('Login não pode ser vazio');return}
+  if(!/^[a-zA-Z0-9_]+$/.test(newLogin)){showToast('Login: use apenas letras, números e _');return}
+  if(newLogin!==oldKey && USERS[newLogin]){showToast('Esse login já está em uso');return}
+
+  const userData={...USERS[oldKey],name:newName};
+  if(newPass) userData.pass=newPass;
+
+  if(newLogin!==oldKey){
+    delete USERS[oldKey];
+    USERS[newLogin]=userData;
+    state.visits=state.visits.map(v=>v.user===oldKey?{...v,user:newLogin,userName:newName}:v);
+    saveVisits();
+    if(state.currentUser===oldKey) state.currentUser=newLogin;
+  } else {
+    USERS[oldKey]=userData;
+    state.visits=state.visits.map(v=>v.user===oldKey?{...v,userName:newName}:v);
+    saveVisits();
+  }
+  saveUsers();
+  closeModal();
+  showToast('Usuário atualizado com sucesso!');
+  renderUsersBody();
+};
+
+function renderReport(c){
+  c.innerHTML=`<div class="card">
+    <div class="card-title">Relatório de visitas</div>
+    <p style="font-size:14px;color:#6b7a93;margin-bottom:1.5rem">Baixe o relatório completo em Excel com todas as visitas registradas.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1.5rem">
+      <div class="stat-card" style="flex:1;min-width:120px"><div class="stat-num">${state.visits.length}</div><div class="stat-label">Total de registros</div></div>
+      <div class="stat-card" style="flex:1;min-width:120px"><div class="stat-num">${new Set(state.visits.map(v=>v.user)).size}</div><div class="stat-label">Supervisores</div></div>
+      <div class="stat-card" style="flex:1;min-width:120px"><div class="stat-num">${new Set(state.visits.map(v=>v.school)).size}</div><div class="stat-label">Escolas</div></div>
+    </div>
+    <button class="btn-download" onclick="downloadExcel()">&#11015; Baixar relatório Excel</button>
+  </div>`;
+}
+
+window.downloadExcel=function(){
+  if(!window.XLSX){showToast('Aguarde a biblioteca carregar...');return}
+  const schoolVisitCount={};
+  state.visits.forEach(v=>{
+    const key=v.user+'|'+v.school;
+    schoolVisitCount[key]=(schoolVisitCount[key]||0)+1;
+  });
+  const data=[['Nome do Supervisor','Data da Visita','Dia da Semana','Nome da Escola','Quantidade de Visitas na Escola']];
+  state.visits.forEach(v=>{
+    const dt=new Date(v.date+'T12:00:00');
+    const key=v.user+'|'+v.school;
+    data.push([v.userName,dt.toLocaleDateString('pt-BR'),dt.toLocaleDateString('pt-BR',{weekday:'long'}),v.school,schoolVisitCount[key]]);
+  });
+  const wb=XLSX.utils.book_new();
+  const ws=XLSX.utils.aoa_to_sheet(data);
+  ws['!cols']=[{wch:26},{wch:16},{wch:18},{wch:30},{wch:28}];
+  XLSX.utils.book_append_sheet(wb,ws,'Visitas');
+  const sum=[['Escola','Total de Visitas']];
+  SCHOOLS.forEach(s=>sum.push([s,state.visits.filter(v=>v.school===s).length]));
+  const ws2=XLSX.utils.aoa_to_sheet(sum);
+  ws2['!cols']=[{wch:32},{wch:18}];
+  XLSX.utils.book_append_sheet(wb,ws2,'Resumo por Escola');
+  XLSX.writeFile(wb,`relatorio_visitas_${new Date().toISOString().split('T')[0]}.xlsx`);
+  showToast('Relatório exportado com sucesso!');
+};
+
+window.selectSchool=selectSchool;
+window.registerVisit=registerVisit;
+window.deleteVisit=deleteVisit;
+window.renderView=renderView;
+window.doLogin=doLogin;
+window.doLogout=doLogout;
+</script>
